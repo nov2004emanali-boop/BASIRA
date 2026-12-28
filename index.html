@@ -106,7 +106,7 @@ function score(){const n=$('checks').querySelectorAll(':checked').length;$('scor
 $('reset').onclick=()=>{$('checks').querySelectorAll('input').forEach(c=>c.checked=false);score()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
 // ضع هنا معرّف محرك البحث
-const CX='';
+const CX='e7413ea8c396144b9';
 if(CX){const s=document.createElement('script');s.src='https://cse.google.com/cse.js?cx='+CX;document.body.append(s)}
 $('go').onclick=()=>{
  let t=$('news').value.replace(/["\n]+/g,' ').trim().split(/\s+/).slice(0,20).join(' ');
