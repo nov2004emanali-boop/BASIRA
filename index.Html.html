@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="بصيرة">
+<meta name="theme-color" content="#0f2747">
+<title>BASIRA | بصيرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2747;--orange:#ef7d00;--bg:#f3f5f8;--line:#dbe1ea;--f:'Tajawal'}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f),system-ui,sans-serif;font-size:17px;line-height:1.7;background:var(--bg);color:#17202e;padding-bottom:90px}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--orange);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header b{font-size:22px}header select{width:auto;margin:0}
+main{max-width:960px;margin:auto;padding:14px}
+h2{margin:8px 0;font-size:21px;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:14px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:30px;color:var(--navy)}
+input,textarea,select{width:100%;font:inherit;padding:10px;margin:2px 0 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#17202e}
+label{display:block;font-weight:700;font-size:15px}
+label.ck{font-weight:400;font-size:16px;padding:5px 0}label.ck input{width:20px;height:20px;margin:0 0 0 8px;vertical-align:middle;accent-color:var(--orange)}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;min-height:46px;background:var(--orange);color:#17202e;cursor:pointer;margin:4px 0 4px 6px;text-decoration:none;display:inline-block}
+.alt{background:var(--navy);color:#fff}.ghost{background:#eef1f5;color:var(--navy)}.del{background:#fdecec;color:#a11}
+.help{background:#fff3e2;border-right:5px solid var(--orange);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.tag{display:inline-block;background:#eef1f5;border-radius:20px;padding:0 10px;margin-left:6px;font-size:14px}
+a{color:#1557a6}small{color:#566}p{margin:6px 0;white-space:pre-wrap}
+nav{position:fixed;bottom:0;right:0;left:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{flex:1;text-align:center;text-decoration:none;color:#445;font-size:13px;padding:8px 2px}nav a span{display:block;font-size:21px}
+nav a.on{background:var(--navy);color:#fff;box-shadow:inset 0 4px var(--orange)}
+progress{width:100%;height:14px;accent-color:var(--orange)}
+#toast{position:fixed;bottom:100px;right:16px;left:16px;max-width:460px;margin:auto;background:var(--navy);color:#fff;padding:12px;border-radius:10px;text-align:center;display:none;z-index:20}
+#toast.bad{background:#a11}
+img.prev,canvas,video{max-width:100%;border-radius:10px}
+.frames{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.frames img{width:100%;border-radius:8px}
+#print{display:none}
+.steps{display:flex;gap:6px;margin-bottom:6px}.steps button{flex:1;margin:0;padding:6px}summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--navy)}
+[hidden]{display:none!important}header{flex-wrap:wrap}
+.hbtn{background:var(--orange);color:#17202e;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;white-space:nowrap}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 8px}
+@media(min-width:800px){nav{max-width:760px;margin:auto;border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden}nav a{font-size:15px}}
+@media print{@page{margin:14mm}header,nav,main,#toast,[class*=gsc-]{display:none!important}body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}#print{display:block}
+.ph{display:flex;align-items:center;gap:14px;background:#0f2747;color:#fff;padding:12px 16px;border-bottom:6px solid #ef7d00}.ph img{width:72px;height:72px;border-radius:8px;background:#fff}
+#print h1{font-size:22px;color:#0f2747}.badge{display:inline-block;border:2px solid #ef7d00;border-radius:8px;padding:2px 14px;font-weight:700}
+#print h3{color:#0f2747;border-right:5px solid #ef7d00;padding-right:8px;margin:14px 0 4px;break-after:avoid}#print p{overflow-wrap:anywhere}#print footer{border-top:1px solid #999;margin-top:20px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><b>BASIRA | بصيرة</b></div><button id="install" type="button" hidden>⬇️ تثبيت</button><a class="hbtn" href="#help">؟ مساعدة</a><select id="font" aria-label="الخط"><option value="Tajawal">خط تجوال</option><option value="Cairo">خط القاهرة</option><option value="Almarai">خط المراعي</option></select></header>
+<main>
+<div id="searchBox" hidden>
+ <h2>🔎 البحث عن خبر</h2>
+ <div class="help"><b>نتائج البحث ليست حكماً على صحة الخبر.</b> ظهوره في عدة مواقع قد يكون نقلاً عن مصدر واحد. البحث يشمل مواقع محرك بصيرة فقط. لا تلصق معلومات سرية.</div>
+ <div class="card"><textarea id="news" rows="3" placeholder="الصق الخبر أو جملة منه..."></textarea>
+  <label class="ck"><input type="checkbox" id="exact">نفس الكلمات حرفياً</label><details><summary>اختيار المصادر (اختياري)</summary><div id="pick"></div></details><button id="go">🔎 ابحث</button></div>
+ <div class="gcse-searchresults-only" data-gname="r" data-linktarget="_blank"></div>
+</div>
+<div id="view"></div>
+</main>
+<nav id="nav"></nav>
+<div id="toast" role="status"></div>
+<div id="print"></div>
+<script>
+const CX='e7413ea8c396144b9';
+const $=i=>document.getElementById(i);
+const KEY='basira2';
+const VERDICTS=['','صحيح','مضلل','خاطئ','غير مثبت','خارج السياق'];
+const STEPS=['تحديد الادعاء الأصلي','الوصول إلى المصدر الأول','تحديد تاريخ النشر','التحقق من هوية الناشر','البحث عن مصادر مستقلة','مقارنة المعلومات','فحص الصور والفيديو','توثيق الأدلة','مراجعة النتيجة','اعتماد التقرير النهائي'];
+const STYPES=['مصادر رسمية','وكالات أنباء','مؤسسات إعلامية','مؤسسات حقوقية','مصادر أولية','منصات ومواقع مستقلة'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+function ls(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function toast(m,bad){const t=$('toast');t.textContent=m;t.className=bad?'bad':'';t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',3500)}
+
+/* البيانات، مع نقل بيانات النسخة السابقة */
+function fromOld(o){
+ return {src:(o.src||[]).map(s=>({id:uid(),name:s.n||'',url:s.u||'',type:STYPES.includes(s.t)?s.t:'منصات ومواقع مستقلة',desc:s.t||'',level:'لم يُقيّم',note:''})),
+ ver:[],rep:[],notes:(o.notes||[]).map(n=>({id:uid(),title:n.t||'',body:n.b||'',date:n.d||''}))}}
+function defaults(){const s=(name,url,type)=>({id:uid(),name,url,type,desc:'',level:'لم يُقيّم',note:''});
+ return {src:[s('وكالة وفا','https://www.wafa.ps','وكالات أنباء'),s('الجهاز المركزي للإحصاء الفلسطيني','https://www.pcbs.gov.ps','مصادر رسمية'),s('أوتشا - الأرض الفلسطينية المحتلة','https://www.ochaopt.org','مصادر أولية'),s('مسبار','https://misbar.com','منصات ومواقع مستقلة')],ver:[],rep:[],notes:[]}}
+const LISTS=['src','ver','rep','notes','media'];
+let raw=null,broken=false;try{raw=localStorage.getItem(KEY)}catch(e){}
+let db=ls(KEY);
+if(raw&&!(db&&Array.isArray(db.src))){broken=true;db=null;try{localStorage.setItem(KEY+'_corrupt',raw)}catch(e){}}
+if(!db){const a=ls('src'),b=ls('notes');db=(a||b)?fromOld({src:a||defaults().src.map(x=>({n:x.name,u:x.url,t:x.type})),notes:b||[]}):defaults()}
+const fill=()=>LISTS.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});fill();
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify(db));dirty=false;if(msg)toast(msg);return true}catch(e){toast('فشل الحفظ: مساحة المتصفح ممتلئة أو الحفظ معطّل. صدّر نسخة احتياطية الآن',true);return false}}
+let dirty=false;
+window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){db=JSON.parse(e.newValue);fill();if(!dirty)render()}});
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+
+/* أدوات بناء الصفحة */
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(k.startsWith('on'))e[k]=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}
+ kids.flat().forEach(c=>{if(c!=null&&c!==false&&c!=='')e.append(c)});return e}
+const btn=(t,fn,cls)=>el('button',{class:cls||'',type:'button',onclick:fn},t);
+const isUrl=u=>/^https?:\/\/\S+$/i.test(u||'');
+const link=(u,t)=>isUrl(u)?el('a',{href:u,target:'_blank',rel:'noopener'},t||u):el('span',{},u||'');
+const help=t=>el('div',{class:'help'},t);
+const empty=(t,label,fn)=>el('div',{class:'card'},el('p',{},t),label&&btn(label,fn));
+function form(fields,data){const box=el('div',{}),get={};
+ fields.forEach(([k,label,type,opts])=>{let i;
+  if(type==='area')i=el('textarea',{rows:3});
+  else if(type==='select'){i=el('select',{},opts.map(o=>el('option',{value:o},o||'— لم تُحدد بعد —')))}
+  else i=el('input',{type:type||'text'});
+  i.id='f_'+k;i.value=data[k]||(type==='select'?opts[0]:'');get[k]=i;box.append(el('label',{for:'f_'+k},label),i)});
+ return {box,read:()=>{const o={};for(const k in get)o[k]=get[k].value.trim();return o}}}
+function upsert(list,item){const i=list.findIndex(x=>x.id===item.id);if(i<0)list.unshift(item);else list[i]=item}
+function remove(list,id){if(!confirm('هل تريد الحذف نهائياً؟'))return;const i=list.findIndex(x=>x.id===id);if(i<0)return;list.splice(i,1);save('تم الحذف');render()}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+function filterBar(items,options,match,card){const q=el('input',{placeholder:'بحث...'}),s=el('select',{},['الكل',...options].map(o=>el('option',{},o))),list=el('div',{});
+ const draw=()=>{list.textContent='';const r=items.filter(x=>match(x,q.value.trim(),s.value));r.forEach(x=>list.append(card(x)));if(!r.length)list.append(empty('لا توجد نتائج مطابقة.'))};
+ q.oninput=draw;s.onchange=draw;draw();return el('div',{},el('div',{class:'grid'},q,s),list)}
+
+/* الرئيسية */
+function home(v){
+ const done=db.ver.filter(x=>x.verdict).length;
+ v.append(el('h2',{},'لوحة التحكم'),
+  el('div',{class:'grid'},[['تحقق منجز',done],['مصادر محفوظة',db.src.length],['تقارير',db.rep.length]].map(([t,n])=>el('div',{class:'stat'},el('strong',{},String(n)),t))),
+  el('div',{class:'card'},btn('➕ تحقق جديد',()=>go('verify/new')),btn('🔎 ابحث عن خبر',()=>go('search'),'alt'),btn('🖼️ فحص صورة أو فيديو',()=>go('media'),'alt'),btn('📚 المصادر',()=>go('sources'),'ghost'),btn('📝 التقارير والملاحظات',()=>go('reports'),'ghost')),
+  el('h2',{},'آخر عمليات التحقق'));
+ v.insertBefore(help(db.backup?'آخر نسخة احتياطية: '+db.backup:'لم تصدّر نسخة احتياطية بعد. من قسم «التقارير» ← النسخ الاحتياطي.'),v.children[1]);
+ if(!db.ver.length)v.append(empty('لم تبدأ أي تحقق بعد.','ابدأ أول تحقق',()=>go('verify/new')));
+ db.ver.slice(0,5).forEach(x=>v.append(verCard(x)))}
+
+/* التحقق */
+const progress=x=>Math.round((x.steps||[]).filter(Boolean).length/STEPS.length*100);
+const verCard=x=>el('div',{class:'card'},el('b',{},x.claim),el('br'),el('span',{class:'tag'},x.verdict||'قيد التحقق'),el('span',{class:'tag'},'الإنجاز '+progress(x)+'%'),el('br'),
+ btn('فتح',()=>go('verify/'+x.id),'alt'),btn('تحويل إلى تقرير',()=>toReport(x)),btn('حذف',()=>remove(db.ver,x.id),'del'));
+function verify(v,id){
+ if(!id){v.append(el('h2',{},'✅ التحقق من الأخبار'),help('كل تحقق يُحفظ مع خطواته وأدلته. النتيجة يقررها الصحفي، ولا يصدر التطبيق حكماً تلقائياً.'),btn('➕ تحقق جديد',()=>go('verify/new')));
+  if(!db.ver.length)v.append(empty('لا توجد عمليات تحقق محفوظة.'));else v.append(filterBar(db.ver,['قيد التحقق',...VERDICTS.slice(1)],(x,q,f)=>x.claim.includes(q)&&(f==='الكل'||(x.verdict||'قيد التحقق')===f),verCard));return}
+ const x=db.ver.find(a=>a.id===id)||{id:uid(),steps:[],checked:today(),...(draft||{})};draft=null;
+ const f=form([['claim','نص الادعاء أو الخبر','area'],['link','رابط الخبر الأصلي','url'],['publisher','الجهة أو الحساب الناشر'],['spread','تاريخ انتشار الادعاء','date'],['checked','تاريخ إجراء التحقق','date'],
+  ['kind','نوع الادعاء','select',['خبر','تصريح','رقم أو إحصائية','صورة','فيديو','أخرى']],['pro','الأدلة المؤيدة','area'],['con','الأدلة المعارضة','area'],['sources','المصادر المستخدمة (رابط أو اسم في كل سطر)','area'],['verdict','النتيجة النهائية','select',VERDICTS],['why','شرح النتيجة','area']],x);
+ const bar=el('progress',{max:100}),pct=el('b',{});
+ const checks=STEPS.map((s,i)=>{const c=el('input',{type:'checkbox'});c.checked=!!x.steps[i];return c});
+ const upd=()=>{const p=Math.round(checks.filter(c=>c.checked).length/STEPS.length*100);bar.value=p;pct.textContent='نسبة الإنجاز: '+p+'%'};checks.forEach(c=>c.onchange=upd);upd();
+ const f_claim=f.box.querySelector('#f_claim');
+ const human=el('input',{type:'checkbox'});human.checked=!!x.verdict;
+ const src=el('select',{},el('option',{value:''},'إضافة مصدر من مكتبتي...'),db.src.map(s=>el('option',{value:s.name+(s.url?' - '+s.url:'')},s.name)));
+ const F=k=>{const i=f.box.querySelector('#f_'+k);return [i.previousSibling,i]},t=F('sources')[1];
+ src.onchange=()=>{if(!src.value)return;dirty=true;t.value=(t.value?t.value+'\n':'')+src.value;src.value=''};
+ const keep=()=>{const d=f.read();if(!d.claim){show(0);return toast('اكتب نص الادعاء أولاً',true)}
+  if(d.verdict&&!((d.pro||d.con)&&d.sources&&d.why&&human.checked))return toast('لاعتماد نتيجة: أضف دليلاً ومصدراً وشرحاً وأكّد المراجعة',true);
+  const item={...x,...d,steps:checks.map(c=>c.checked)};upsert(db.ver,item);if(save('تم حفظ التحقق'))go('verify/'+item.id);return item};
+ const more=(t,...k)=>el('details',{},el('summary',{},t),...k);
+ const panels=[
+  el('div',{class:'card'},F('claim'),F('link'),more('تفاصيل إضافية (اختياري)',F('publisher'),F('spread'),F('checked'),F('kind'))),
+  el('div',{class:'card'},F('pro'),F('con'),F('sources'),src),
+  el('div',{class:'card'},F('verdict'),F('why'),el('label',{class:'ck'},human,'راجعت الأدلة بنفسي وأعتمد هذه النتيجة'),
+   more('قائمة خطوات التحقق (اختياري)',pct,bar,STEPS.map((s,i)=>el('label',{class:'ck'},checks[i],(i+1)+'. '+s))),
+   btn('تحويل إلى تقرير',()=>{const i=keep();if(i)toReport(i)},'alt'))];
+ const tabs=['1. الخبر','2. الأدلة','3. النتيجة'].map((t,i)=>btn(t,()=>show(i),'ghost'));
+ const prev=btn('السابق',()=>show(vstep-1),'ghost'),next=btn('التالي ←',()=>show(vstep+1),'alt');
+ function show(n){vstep=n;panels.forEach((p,i)=>{p.hidden=i!==n;tabs[i].className=i===n?'':'ghost'});prev.hidden=n===0;next.hidden=n===2}
+ v.append(el('h2',{},'تحقق من خبر'),btn('→ رجوع',()=>go('verify'),'ghost'),el('div',{class:'steps'},tabs),...panels,
+  el('div',{},prev,next,btn('💾 حفظ',keep),btn('🔎 ابحث عن الخبر',()=>{const c=f_claim.value.trim();if(!c){show(0);return toast('اكتب نص الادعاء أولاً',true)}$('news').value=c;keep();go('search')},'ghost')));
+ if(vid!==x.id&&vid!==id){vstep=0}vid=x.id;show(vstep)}
+let draft=null,vstep=0,vid='';
+function toReport(x){const old=db.rep.find(r=>r.verId===x.id);
+ if(old&&!confirm('يوجد تقرير لهذا التحقق. تحديثه ببيانات التحقق الحالية؟ (يبقى العنوان واسم المحقق)'))return go('reports/'+old.id);
+ const r={id:old?old.id:uid(),verId:x.id,title:old?old.title:x.claim.slice(0,80),author:old?old.author:'',claim:x.claim,publisher:x.publisher||'',link:x.link||'',spread:x.spread||'',date:x.checked||today(),kind:x.kind||'',
+ method:STEPS.filter((s,i)=>(x.steps||[])[i]).map(s=>'• '+s).join('\n'),pro:x.pro||'',con:x.con||'',evidence:old?old.evidence||'':'',sources:x.sources||'',verdict:x.verdict||'',why:x.why||''};
+ upsert(db.rep,r);if(save(old?'تم تحديث التقرير':'أُنشئ التقرير'))go('reports/'+r.id)}
+
+/* المصادر */
+function sources(v,id){
+ if(id){const x=db.src.find(a=>a.id===id)||{id:uid()};
+  const f=form([['name','اسم المصدر'],['url','الرابط (https://)','url'],['type','النوع','select',STYPES],['desc','الوصف','area'],['level','مستوى الموثوقية (بتقييمك أنت)','select',['لم يُقيّم','مرتفع','متوسط','منخفض']],['note','ملاحظاتك حول استخدامه','area']],x);
+  v.append(el('h2',{},'بطاقة المصدر'),btn('→ رجوع',()=>go('sources'),'ghost'),help('كون الجهة رسمية لا يعني أن كل ما تنشره صحيح.'),el('div',{class:'card'},f.box,btn('💾 حفظ المصدر',()=>{const d=f.read();if(!d.name)return toast('اكتب اسم المصدر',true);if(d.url&&!isUrl(d.url))return toast('الرابط يجب أن يبدأ بـ https://',true);upsert(db.src,{...x,...d});if(save('تم حفظ المصدر'))go('sources')})));return}
+ v.append(el('h2',{},'📚 مكتبة المصادر'),help('احفظ هنا المواقع والجهات التي ترجع إليها. المكتبة خاصة بهذا الجهاز.'),btn('➕ إضافة مصدر',()=>go('sources/new')));
+ if(!db.src.length)return v.append(empty('مكتبتك فارغة.'));
+ v.append(filterBar(db.src,STYPES,(x,q,f)=>(x.name+' '+x.desc+' '+x.note).includes(q)&&(f==='الكل'||x.type===f),x=>el('div',{class:'card'},el('b',{},x.name),el('br'),el('span',{class:'tag'},x.type),el('span',{class:'tag'},'الموثوقية: '+x.level),
+  x.desc&&el('p',{},x.desc),x.note&&el('p',{},'📌 '+x.note),x.url&&el('div',{},link(x.url,'فتح الموقع')),btn('تعديل',()=>go('sources/'+x.id),'alt'),btn('حذف',()=>remove(db.src,x.id),'del'))))}
+
+/* الصور والفيديو */
+function loadExif(){return window.exifr?Promise.resolve():new Promise((ok,no)=>document.head.append(el('script',{src:'https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js',onload:ok,onerror:no})))}
+const MF=[['what','وصف المادة','area'],['url','رابط المادة','url'],['tool','أداة البحث العكسي المستخدمة','select',['لم أستخدم','Google Lens','TinEye','InVID','أداة أخرى']],['result','رابط أقدم نتيجة وجدتها','url'],['found','ماذا أظهرت النتيجة؟','area'],['first','أقدم تاريخ نشر وجدته','date'],['place','مكان التصوير وكيف تحققت منه','area'],['context','المصدر والسياق','area'],['ev','روابط الأدلة','area']];
+const mediaText=d=>[d.tool&&d.tool!=='لم أستخدم'&&'أداة البحث العكسي: '+d.tool,d.found&&'ما أظهرته: '+d.found,d.first&&'أقدم نشر وُجد: '+d.first,d.place&&'المكان: '+d.place,d.context&&'السياق: '+d.context].filter(Boolean).join('\n');
+function mediaLog(v,id){const x=db.media.find(a=>a.id===id)||{id:uid()};const f=form(MF,x);
+ const keep=()=>{const d=f.read();if(!d.what){toast('اكتب وصف المادة',true);return}const m={...x,...d,date:x.date||today()};upsert(db.media,m);if(save('تم حفظ التوثيق'))return m};
+ const target=el('select',{},el('option',{value:''},'تحقق جديد'),db.ver.map(a=>el('option',{value:a.id},a.claim.slice(0,50))));
+ const box=el('div',{class:'card'},el('b',{},'توثيق نتائج البحث والأدلة'),f.box,btn('💾 حفظ التوثيق',()=>{const m=keep();if(m)go('media/'+m.id)}),el('label',{},'إضافة إلى'),target,btn('إضافة إلى التحقق',()=>{const m=keep();if(!m)return;
+  const src=[m.url,m.result,m.ev].filter(Boolean).join('\n'),note='توثيق وسائط: '+m.what+'\n'+mediaText(m),a=db.ver.find(z=>z.id===target.value);
+  if(a){a.pro=[a.pro,note].filter(Boolean).join('\n\n');a.sources=[a.sources,src].filter(Boolean).join('\n');if(save('أضيف إلى التحقق. راجع تصنيف الدليل (مؤيد أو معارض)'))go('verify/'+a.id)}
+  else{draft={claim:m.what,link:m.url,kind:'صورة',pro:note,sources:src};go('verify/new')}},'alt'));
+ v.append(box);
+ db.media.forEach(m=>v.append(el('div',{class:'card'},el('b',{},m.what),el('br'),el('small',{},m.date),m.result&&el('div',{},link(m.result,'نتيجة البحث')),btn('تعديل',()=>go('media/'+m.id),'alt'),btn('حذف',()=>remove(db.media,m.id),'del'))));
+ if(id)setTimeout(()=>box.scrollIntoView(),50)}
+function media(v,id){
+ const info=el('div',{}),file=el('input',{type:'file',accept:'image/*'});
+ file.onchange=async()=>{const fl=file.files[0];if(!fl)return;info.textContent='جاري القراءة...';
+  const img=el('img',{class:'prev',alt:'معاينة'});img.src=URL.createObjectURL(fl);let rows=[];
+  try{await loadExif();const d=await exifr.parse(fl,{tiff:true,exif:true,gps:true});
+   if(d){[['Make','الشركة'],['Model','الجهاز'],['DateTimeOriginal','تاريخ الالتقاط'],['ModifyDate','تاريخ التعديل'],['Software','البرنامج'],['latitude','خط العرض'],['longitude','خط الطول']].forEach(([k,t])=>{if(d[k]!=null)rows.push(el('p',{},t+': '+(d[k] instanceof Date?d[k].toLocaleString('ar'):d[k])))});
+    if(d.latitude!=null)rows.push(link('https://www.google.com/maps?q='+d.latitude+','+d.longitude,'عرض الموقع على الخريطة'))}
+   if(!rows.length)rows=[el('p',{},'لا توجد بيانات وصفية. تطبيقات التواصل تحذفها غالباً، وغيابها لا يدل على تزييف.')]}
+  catch(e){rows=[el('p',{},'تعذرت قراءة البيانات الوصفية. تأكد من الاتصال بالإنترنت ونوع الملف.')]}
+  info.textContent='';info.append(img,...rows,el('small',{},'البيانات الوصفية يمكن تعديلها، فلا تعتمد عليها وحدها.'))};
+ const iu=el('input',{type:'url',placeholder:'رابط الصورة المباشر https://'});
+ const rev=(base)=>()=>{const u=iu.value.trim();if(!isUrl(u))return toast('أدخل رابط صورة صحيحاً',true);window.open(base+encodeURIComponent(u),'_blank','noopener')};
+ const vu=el('input',{type:'url',placeholder:'رابط الفيديو https://'}),thumbs=el('div',{class:'frames'});
+ const yt=()=>{const m=vu.value.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);thumbs.textContent='';if(!m)return toast('اللقطات من الرابط متاحة ليوتيوب فقط. لغيره نزّل الفيديو وارفعه',true);
+  [0,1,2,3].forEach(n=>{const s='https://i.ytimg.com/vi/'+m[1]+'/'+n+'.jpg';thumbs.append(el('div',{},el('img',{src:s,alt:'لقطة'}),link('https://lens.google.com/uploadbyurl?url='+encodeURIComponent(s),'بحث عكسي')))})};
+ const vf=el('input',{type:'file',accept:'video/*'}),frames=el('div',{class:'frames'}),status=el('p',{});
+ vf.onchange=()=>{const fl=vf.files[0];if(!fl)return;frames.textContent='';status.textContent='';
+  if(!/^video\//.test(fl.type))return status.textContent='الملف ليس فيديو.';
+  if(fl.size>300*1024*1024)return status.textContent='الملف أكبر من 300 ميغابايت. قص المقطع المطلوب ثم ارفعه.';
+  status.textContent='جاري استخراج اللقطات...';const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.preload='auto';const url=URL.createObjectURL(fl);
+  const fail=()=>{frames.textContent='';status.textContent='تعذر استخراج لقطات صالحة من هذا الملف على هذا المتصفح. جرّب صيغة MP4.'};vid.onerror=fail;
+  const seek=t=>new Promise((ok,no)=>{const k=setTimeout(no,8000);vid.onseeked=()=>{clearTimeout(k);ok()};vid.currentTime=t});
+  vid.onloadeddata=async()=>{vid.onloadeddata=null;try{
+    if(!isFinite(vid.duration)){await seek(1e9);await seek(0)}
+    const dur=vid.duration;if(!(isFinite(dur)&&dur>0&&vid.videoWidth))throw 0;
+    const out=[];for(let i=1;i<=6;i++){const t=dur*i/7;await seek(t);const c=el('canvas',{});c.width=vid.videoWidth;c.height=vid.videoHeight;const g=c.getContext('2d');g.drawImage(vid,0,0);
+     const px=g.getImageData(0,0,c.width,c.height).data;let lit=false;for(let j=0;j<px.length;j+=4000)if(px[j]+px[j+1]+px[j+2]>30){lit=true;break}
+     if(!lit)continue;const u=c.toDataURL('image/jpeg',.85);out.push(el('div',{},el('img',{src:u,alt:'لقطة'}),el('small',{},'الثانية '+t.toFixed(1)),el('br'),el('a',{href:u,download:'frame-'+i+'.jpg'},'تنزيل')))}
+    if(!out.length)throw 0;frames.append(...out);status.textContent='استُخرجت '+out.length+' لقطات. نزّل اللقطة وارفعها في أداة البحث العكسي.';URL.revokeObjectURL(url)}catch(e){fail()}};vid.src=url;vid.load()};
+ v.append(el('h2',{},'🖼️ فحص الصور والفيديو'),help('لا يكشف التطبيق التزييف أو الذكاء الاصطناعي تلقائياً. هذه أدوات تساعدك على جمع الأدلة.'),
+  el('div',{class:'card'},el('b',{},'صورة من جهازك (بيانات EXIF)'),el('br'),el('small',{},'تُقرأ على جهازك ولا تُرفع.'),file,info),
+  el('div',{class:'card'},el('b',{},'البحث العكسي برابط'),iu,btn('Google Lens',rev('https://lens.google.com/uploadbyurl?url=')),btn('TinEye',rev('https://tineye.com/search?url=')),el('br'),el('small',{},'تفتح النتائج في تبويب جديد. للبحث بصورة من جهازك ارفعها هنا: '),link('https://images.google.com','صور Google')),
+  el('div',{class:'card'},el('b',{},'فيديو'),vu,btn('لقطات يوتيوب المصغرة',yt),thumbs,el('label',{},'أو ارفع ملف فيديو لاستخراج حتى 6 لقطات'),vf,status,frames));
+ mediaLog(v,id)}
+/* التقارير والملاحظات والنسخ الاحتياطي */
+const RF=[['title','عنوان التقرير'],['claim','الادعاء','area'],['publisher','الناشر'],['link','رابط الخبر الأصلي','url'],['spread','تاريخ انتشار الادعاء','date'],['date','تاريخ التحقق','date'],['kind','نوع الادعاء'],['method','منهجية التحقق','area'],['pro','الأدلة المؤيدة','area'],['con','الأدلة المعارضة','area'],['evidence','أدلة إضافية','area'],['sources','المصادر','area'],['verdict','النتيجة','select',VERDICTS],['why','التفسير','area'],['author','اسم المحقق']];
+const repText=r=>RF.filter(([k])=>r[k]).map(([k,l])=>l+':\n'+r[k]).join('\n\n')+'\n\nأُعدّ عبر بصيرة';
+function printReport(r){const p=$('print');p.textContent='';const logo=el('img',{alt:'بصيرة'});
+ p.append(el('div',{class:'ph'},logo,el('div',{},el('b',{},'BASIRA | بصيرة'),el('br'),'تقرير تحقق')),el('h1',{},r.title),el('div',{class:'badge'},'النتيجة: '+(r.verdict||'لم تُحدد بعد')),
+  ...RF.filter(([k])=>k!=='title'&&k!=='verdict'&&r[k]).flatMap(([k,l])=>[el('h3',{},l),el('p',{},r[k])]),el('footer',{},'النتيجة اجتهاد المحقق استناداً إلى الأدلة المذكورة. أُعد عبر بصيرة بتاريخ '+today()+'.'));
+ let done=false;const run=()=>{if(!done){done=true;window.print()}};logo.onload=logo.onerror=run;logo.src='icon.png';setTimeout(run,2000)}
+function reports(v,id){
+ if(id&&id.startsWith('n.')){const n=db.notes.find(a=>'n.'+a.id===id);if(!n)return go('reports');const f=form([['title','عنوان الملاحظة'],['body','الملاحظة','area']],n);
+  v.append(el('h2',{},'تعديل الملاحظة'),btn('→ رجوع',()=>go('reports'),'ghost'),el('div',{class:'card'},f.box,btn('💾 حفظ التعديل',()=>{const d=f.read();if(!d.body)return toast('الملاحظة فارغة',true);Object.assign(n,d,{edited:today()});if(save('تم حفظ التعديل'))go('reports')})));return}
+ if(id){const x=db.rep.find(a=>a.id===id)||{id:uid(),date:today()};const f=form(RF,x);
+  const keep=()=>{const d=f.read();if(!d.title)return toast('اكتب عنوان التقرير',true);if(d.verdict&&!((d.pro||d.con||d.evidence)&&d.sources&&d.why))return toast('لا تُعتمد نتيجة دون أدلة ومصادر وتفسير',true);const r={...x,...d};upsert(db.rep,r);if(save('تم حفظ التقرير'))return r};
+  v.append(el('h2',{},'محرر التقرير'),btn('→ رجوع',()=>go('reports'),'ghost'),el('div',{class:'card'},f.box,btn('💾 حفظ',keep),
+   btn('📄 تصدير PDF',()=>{const r=keep();if(r)printReport(r)},'alt'),
+   btn('📋 نسخ',()=>{const r=keep();if(r)copy(repText(r))},'ghost'),
+   btn('📤 مشاركة',()=>{const r=keep();if(!r)return;if(navigator.share)navigator.share({title:r.title,text:repText(r)}).catch(()=>{});else copy(repText(r))},'ghost'),
+   el('p',{},'لحفظ PDF اختر «حفظ بصيغة PDF» من نافذة الطباعة.')));return}
+ v.append(el('h2',{},'📝 التقارير'),btn('➕ تقرير جديد',()=>go('reports/new')));
+ if(!db.rep.length)v.append(empty('لا توجد تقارير بعد.'));else v.append(filterBar(db.rep,VERDICTS.slice(1),(x,q,f)=>(x.title+' '+x.claim).includes(q)&&(f==='الكل'||x.verdict===f),x=>el('div',{class:'card'},el('b',{},x.title),el('br'),el('span',{class:'tag'},x.verdict||'بلا نتيجة'),el('span',{class:'tag'},x.date),el('br'),btn('فتح',()=>go('reports/'+x.id),'alt'),btn('حذف',()=>remove(db.rep,x.id),'del'))));
+ const nf=form([['title','عنوان الملاحظة'],['body','الملاحظة','area']],{});
+ v.append(el('h2',{},'ملاحظاتي'),el('div',{class:'card'},nf.box,btn('حفظ الملاحظة',()=>{const d=nf.read();if(!d.body)return toast('الملاحظة فارغة',true);db.notes.unshift({id:uid(),...d,date:today()});if(save('تم الحفظ'))render()})),
+  ...db.notes.map(n=>el('div',{class:'card'},el('b',{},n.title||'بدون عنوان'),' ',el('small',{},n.date),el('p',{},n.body),btn('تعديل',()=>go('reports/n.'+n.id),'alt'),btn('حذف',()=>remove(db.notes,n.id),'del'))));
+ const up=el('input',{type:'file',accept:'.json,application/json'}),paste=el('textarea',{rows:3,dir:'ltr',placeholder:'أو الصق نص النسخة هنا'}),mode=el('select',{},el('option',{value:'merge'},'دمج مع البيانات الحالية'),el('option',{value:'replace'},'استبدال كل البيانات'));
+ up.onchange=()=>{const fl=up.files[0];if(fl)fl.text().then(t=>importData(t,mode.value));up.value=''};
+ const stamp=()=>{db.backup=today();save()};
+ v.append(el('h2',{},'النسخ الاحتياطي'),help('البيانات محفوظة في متصفح هذا الجهاز فقط، ومسح بيانات المتصفح يحذفها. صدّر نسخة بانتظام. الملف غير مشفّر، فاحفظه في مكان آمن.'),
+  el('div',{class:'card'},btn('⬇️ تصدير نسخة',()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),download:'basira-backup-'+today()+'.json'});document.body.append(a);a.click();a.remove();stamp();toast('تأكد من وجود الملف في التنزيلات')}),
+   btn('نسخ النص',()=>copy(JSON.stringify(db)),'ghost'),el('label',{},'طريقة الاستيراد'),mode,el('label',{},'استيراد من ملف'),up,paste,btn('استيراد النص',()=>importData(paste.value,mode.value),'alt')))}
+function importData(t,mode){try{let d=JSON.parse(t);
+  if(Array.isArray(d.src)&&!Array.isArray(d.ver))d=fromOld(d);
+  d.media=d.media||[];
+  if(!LISTS.every(k=>Array.isArray(d[k])&&d[k].every(i=>i&&typeof i==='object'&&/^\w+$/.test(i.id))))throw 0;
+  d.ver=d.ver.map(x=>({...x,claim:String(x.claim||''),steps:Array.isArray(x.steps)?x.steps:[]}));
+  if(!confirm(mode==='replace'?'سيتم استبدال كل البيانات الحالية. متابعة؟':'ستضاف العناصر غير الموجودة دون تغيير الحالية. متابعة؟'))return;
+  const before=JSON.stringify(db);
+  if(mode==='replace'){db={};LISTS.forEach(k=>db[k]=d[k])}else LISTS.forEach(k=>{const ids=new Set(db[k].map(i=>i.id));d[k].forEach(i=>{if(!ids.has(i.id))db[k].push(i)})});
+  if(save('تم الاستيراد'))render();else db=JSON.parse(before)}catch(e){toast('النسخة غير صالحة، ولم تتغير بياناتك',true)}}
+function copy(t){const no=()=>toast('تعذر النسخ',true);if(!navigator.clipboard)return no();navigator.clipboard.writeText(t).then(()=>toast('تم النسخ'),no)}
+
+/* المساعدة */
+function helpPage(v){const sec=(t,items)=>el('div',{class:'card'},el('b',{},t),el('ul',{},items.map(i=>el('li',{},i))));
+ v.append(el('h2',{},'؟ كيف تستخدم بصيرة'),
+  sec('خطوات التحقق',['ابدأ «تحقق جديد» واكتب الادعاء كما انتشر، مع الرابط والناشر والتاريخ.','ابحث عن المصدر الأول ومصادر مستقلة من قسم «البحث».','افحص الصور والفيديو من «الوسائط» ووثّق ما وجدت.','سجّل الأدلة المؤيدة والمعارضة والمصادر.','اختر النتيجة واشرحها وأكّد مراجعتك ثم احفظ.','حوّل التحقق إلى تقرير وصدّره PDF.']),
+  sec('معنى النتائج',['صحيح: تدعمه أدلة كافية.','مضلل: فيه جزء صحيح يقود إلى استنتاج خاطئ.','خاطئ: الأدلة تنفيه.','غير مثبت: لا تكفي الأدلة للحكم.','خارج السياق: مادة حقيقية نُسبت إلى زمان أو مكان أو حدث آخر.']),
+  sec('الأدوات وحدودها',['البحث: يشمل مواقع محرك بصيرة فقط، وقد يفوته منشور حديث أو محتوى منصات التواصل.','EXIF: قد تُحذف أو تُعدّل، وغيابها لا يعني التزييف.','البحث العكسي: عدم وجود نتيجة لا يعني أن الصورة أصلية.','لقطات الفيديو: تعتمد على صيغة الملف والمتصفح.','لا يكشف التطبيق التزييف أو الذكاء الاصطناعي.']),
+  sec('سلامة البيانات',['البيانات على هذا الجهاز فقط. صدّر نسخة بعد كل عمل مهم.','لا تسجل أسماء مصادر سرية أو معلومات قد تعرض أحداً للخطر.','على الآيفون استخدم التطبيق دائماً من نفس الأيقونة.']))}
+
+/* التنقل */
+const PAGES=[['home','🏠','الرئيسية',home],['search','🔎','البحث'],['verify','✅','التحقق',verify],['sources','📚','المصادر',sources],['media','🖼️','الوسائط',media],['reports','📝','التقارير',reports]];
+PAGES.forEach(([k,i,t])=>$('nav').append(el('a',{href:'#'+k,'data-k':k},el('span',{},i),t)));
+function pickDraw(){const box=$('pick');const on=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value));box.textContent='';
+ box.append(el('small',{},'بدون اختيار: كل مواقع المحرك. تظهر نتائج المصدر فقط إذا كان موقعه مضافاً إلى محرك بصيرة.'));
+ STYPES.forEach(t=>{const items=db.src.filter(s=>s.type===t&&host(s.url));if(!items.length)return;const boxes=items.map(s=>{const c=el('input',{type:'checkbox',value:host(s.url)});c.checked=on.has(c.value);return c});
+  box.append(el('fieldset',{},el('legend',{},btn(t,()=>{const all=boxes.every(c=>c.checked);boxes.forEach(c=>c.checked=!all)},'ghost')),boxes.map((c,i)=>el('label',{class:'ck'},c,items[i].name))))})}
+const host=u=>{try{return isUrl(u)?new URL(u).hostname.replace(/^www\./,''):''}catch(e){return ''}};
+function render(){
+ if(location.hash.startsWith('#gsc.')){if(!$('view').textContent&&$('searchBox').hidden)location.hash='search';return}
+ const [p,id]=location.hash.slice(1).split('/');const page=p==='help'?['help','','',helpPage]:PAGES.find(x=>x[0]===p)||PAGES[0];
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===page[0]));
+ $('view').textContent='';$('searchBox').hidden=page[0]!=='search';if(page[0]==='search')pickDraw();dirty=false;if(page[3])page[3]($('view'),id);window.scrollTo(0,0)}
+let last=location.hash;
+window.onhashchange=()=>{if(location.hash===last)return;if(dirty&&!location.hash.startsWith('#gsc.')&&!confirm('لديك تعديلات غير محفوظة. المغادرة دون حفظ؟')){history.replaceState(null,'',last||'#home');return}last=location.hash;render()};
+$('view').addEventListener('input',e=>{if(e.target.matches('[id^=f_]')||(location.hash.startsWith('#verify/')&&e.target.type==='checkbox'))dirty=true});
+$('go').onclick=()=>{let t=$('news').value.replace(/["\n]+/g,' ').trim().split(/\s+/).slice(0,20).join(' ');
+ if(!t)return toast('الصق نص الخبر أولاً',true);if($('exact').checked)t='"'+t+'"';
+ const sites=[...$('pick').querySelectorAll('input:checked')].map(i=>'site:'+i.value);if(sites.length>10)return toast('اختر 10 مصادر على الأكثر',true);if(sites.length)t+=' ('+[...new Set(sites)].join(' OR ')+')';
+ if(location.protocol==='file:')return toast('أنت تفتح الملف من الجهاز. البحث يعمل من رابط التطبيق المنشور',true);
+ const api=window.google&&google.search&&google.search.cse&&google.search.cse.element;
+ const r=api&&(api.getElement('r')||Object.values(api.getAllElements?api.getAllElements():{})[0]);
+ if(r)r.execute(t);else toast('محرك البحث لم يُحمّل بعد. تأكد من الإنترنت وحاول بعد ثوانٍ',true)};
+function font(f){document.documentElement.style.setProperty('--f',"'"+f+"'");try{localStorage.setItem('font',f)}catch(e){}}
+try{$('font').value=localStorage.getItem('font')||'Tajawal'}catch(e){}
+font($('font').value);$('font').onchange=e=>font(e.target.value);
+if(!broken)save();render();if(broken)toast('تعذرت قراءة بياناتك المحفوظة. حُفظت نسخة خام منها، استورد آخر نسخة احتياطية',true);
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+let prompt_=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!prompt_)return;prompt_.prompt();await prompt_.userChoice;prompt_=null;$('install').hidden=true};
+window.addEventListener('appinstalled',()=>{$('install').hidden=true});
+document.body.append(el('script',{src:'https://cse.google.com/cse.js?cx='+CX,async:''}));
+</script>
+</body>
+</html>
